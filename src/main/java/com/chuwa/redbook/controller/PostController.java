@@ -22,6 +22,7 @@ import javax.validation.Valid;
 @Api(value = "CRUD REST APIs for Post resources")
 @RestController
 @RequestMapping("/api/v1/posts")  // localhost:8080/api/posts
+@PreAuthorize("isAuthenticated()")
 public class PostController {
 
     private final PostService postService;

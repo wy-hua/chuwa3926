@@ -4,6 +4,8 @@ import com.chuwa.redbook.payload.CommentDto;
 import com.chuwa.redbook.service.CommentService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.AllArgsConstructor;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +22,8 @@ import java.util.List;
 @Api(value = "CRUD REST APIs for Comment Resource")
 @RestController
 @RequestMapping("/api/v1")
+@AllArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class CommentController {
 
     /**
